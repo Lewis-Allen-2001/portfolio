@@ -1,36 +1,24 @@
-import localFont from "next/font/local"
-import NavBar from "@/app/components/NavBar"
-import Header from "@/app/components/Header"
-import Footer from "@/app/components/Footer"
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
 
 export const metadata = {
-  title: "Portfolio of Lewis Allen",
-  description: "Portfolio of Lewis Allen's work",
+  title: "Lewis Allen | Software developer",
+  description:
+    "UK-based software developer: C/C++, Python and web. Bug fixes, automation scripts and small websites, plus a native PC port of Saints Row.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html suppressHydrationWarning lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-             <Header/>
-             <NavBar/>
-            {children}
+    <html lang="en">
+      <body className={`${GeistSans.variable} ${GeistMono.variable} flex min-h-screen flex-col bg-gray-950 text-gray-100 antialiased`}>
+        <Header />
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>
-  ); 
+  );
 }

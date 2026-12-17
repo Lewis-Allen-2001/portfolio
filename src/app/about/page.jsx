@@ -1,29 +1,37 @@
+import Link from "next/link";
+
+export const metadata = { title: "About | Lewis Allen" };
+
 export default function About() {
-    return (
-        <>
-            <div className="bg-gray-100 p-8 min-h-screen flex flex-col items-center text-center">
-                <h1 className="text-4xl font-bold text-gray-800 mb-6">ABOUT ME</h1>
-                <p className="text-lg text-gray-700 leading-relaxed max-w-2xl">
-                    I am a new software developer who has recently completed a 12-week intensive software development bootcamp with Tech Educators. During this program, I gained hands-on experience with modern web development technologies, including React, Next.js, Tailwind CSS, and Vite. Additionally, I developed skills in TypeScript, PostgreSQL, JavaScript, and Node.js. My strong problem-solving abilities, adaptability, and collaborative spirit make me a valuable asset to any development team.
-                </p>
-                
-                <div className="mt-8 w-full max-w-lg">
-                    <h2 className="text-2xl font-semibold text-gray-800 mt-6">HOBBIES:</h2>
-                    <ul className="text-gray-700 mt-4 space-y-2">
-                        <li>Video Games</li>
-                        <li>Music</li>
-                        <li>Trading Card Games (YuGiOh, Magic: The Gathering, Pokemon)</li>
-                    </ul>
-                    
-                    <h2 className="text-2xl font-semibold text-gray-800 mt-6">LIKES:</h2>
-                    <ul className="text-gray-700 mt-4 space-y-2">
-                        <li>Cats and Dogs</li>
-                        <li>Sushi</li>
-                        <li>Whiskey and Rum</li>
-                        <li>Sheffield Wednesday UTO!</li>
-                    </ul>
-                </div>
-            </div>
-        </>
-    );
+  return (
+    <section className="mx-auto max-w-3xl space-y-10 px-5 py-16">
+      <div className="space-y-5">
+        <h1 className="text-4xl font-bold text-white">About me</h1>
+        <p className="text-lg leading-relaxed text-gray-300">
+          I&apos;m a UK-based software developer. I trained on Tech Educators&apos; 12-week software development
+          bootcamp, building full-stack apps with React, Next.js, Node.js, TypeScript and PostgreSQL, and I&apos;ve kept
+          building ever since.
+        </p>
+        <p className="text-lg leading-relaxed text-gray-300">
+          These days most of my time goes into low-level work: recompiling Xbox 360 games so they run natively on
+          Windows. That means reading unfamiliar code, profiling, and chasing down crashes and rendering bugs until
+          they&apos;re fixed. It&apos;s made me a patient, methodical problem-solver, and I bring that to every job,
+          big or small.
+        </p>
+        <p className="text-lg leading-relaxed text-gray-300">
+          I&apos;m looking for a full-time developer role, and taking on{" "}
+          <Link href="/hire" className="text-blue-400 underline hover:text-blue-300">freelance work</Link> in the
+          meantime.
+        </p>
+      </div>
+      <div>
+        <h2 className="mb-3 text-2xl font-semibold text-white">Outside of code</h2>
+        <ul className="flex flex-wrap gap-2 text-sm text-gray-300">
+          {["Video games and modding", "Making Black Ops 3 custom zombies maps", "Music", "Trading card games", "Cats and dogs", "Sheffield Wednesday"].map((h) => (
+            <li key={h} className="rounded-full border border-gray-700 px-3 py-1">{h}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

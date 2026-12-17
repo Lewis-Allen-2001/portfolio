@@ -1,32 +1,20 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { links } from "@/app/data/site";
 
 export default function Footer() {
   return (
-    <> 
-      <div className="text-center py-6 bg-black">
-
-        <h1 className="text-2xl font-semibold mb-4 text-white">Follow my journey!</h1>
-
-        <div className="flex justify-center space-x-6">
-        <a
-          href="https://github.com/Lewis-Allen-2001"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white text-3xl hover:text-gray-500 transition-colors"
-          >
+    <footer className="border-t border-gray-800 bg-gray-950">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-gray-400 sm:flex-row">
+        <p>© Lewis Allen {new Date().getFullYear()} · UK-based developer</p>
+        <div className="flex items-center gap-5 text-2xl">
+          <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-white">
             <FaGithub />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/lewis-allen-277321324/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white text-3xl hover:text-blue-700 transition-colors"
-          >
+          </a>
+          <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white">
             <FaLinkedin />
-        </a>
-        <p className="text-white text-xl">©Lewis Allen 2025</p>
+          </a>
         </div>
       </div>
-    </>
+    </footer>
   );
 }
