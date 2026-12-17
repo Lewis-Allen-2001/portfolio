@@ -1,5 +1,8 @@
 // Everything that changes often lives here: links, services and projects.
 
+// Pictures in public/ need the site's base path in front when it is hosted in a sub-folder (GitHub Pages).
+export const asset = (path) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+
 export const links = {
   github: "https://github.com/Lewis-Allen-2001",
   linkedin: "https://www.linkedin.com/in/lewis-allen-277321324/",
@@ -47,8 +50,8 @@ export const projects = [
     tech: ["C++", "Reverse engineering", "DirectX 12", "CMake", "PowerShell"],
     description:
       "A native Windows version of Saints Row (2006, Xbox 360). The game's PowerPC code is statically recompiled to x64, then patched with my own graphics fixes, keyboard and mouse controls, resolution up to 4K, ultrawide support and an in-game options menu. I profile and fix stutters, crashes and rendering bugs, and ship test builds with one-click bug reporting.",
-    image: "/projects/saintsrow-after.jpg",
-    imageBefore: "/projects/saintsrow-before.jpg",
+    image: asset("/projects/saintsrow-after.jpg"),
+    imageBefore: asset("/projects/saintsrow-before.jpg"),
     code: "https://github.com/Lewis-Allen-2001/Saints-Row-Recomp",
     featured: true,
   },
@@ -60,7 +63,7 @@ export const projects = [
     tech: ["Next.js", "React", "npm packages"],
     description:
       "Can't decide what to play? Spin the wheel. A Next.js app that picks a Black Ops 3 Zombies map at random with a roulette animation.",
-    image: "/bo3rmp.png",
+    image: asset("/bo3rmp.png"),
     live: "https://bo3-zombies-map-picker-lewis-projects-4c4bcd87.vercel.app/",
     code: "https://github.com/Lewis-Allen-2001/bo3-zombies-map-picker",
   },
@@ -72,7 +75,7 @@ export const projects = [
     tech: ["Next.js", "Clerk auth", "Tailwind CSS"],
     description:
       "A travel review site for neurodivergent and disabled travellers, rating places on accessibility: step-free access, quiet spaces, sensory-friendly facilities and easy public transport.",
-    image: "/ddsc.png",
+    image: asset("/ddsc.png"),
     code: "https://github.com/Lewis-Allen-2001/Diverse-Destinations",
   },
   {
@@ -83,7 +86,7 @@ export const projects = [
     tech: ["JavaScript", "localStorage"],
     description:
       "Task lists with countdown timers, subtasks and start/stop controls. Everything is saved in the browser, so your lists are still there next time.",
-    image: "/TT.PNG",
+    image: asset("/TT.PNG"),
     live: "https://lewis-allen-2001.github.io/Task-Tracker/",
     code: "https://github.com/Lewis-Allen-2001/Task-Tracker",
   },
@@ -95,7 +98,7 @@ export const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     description:
       "News and deck-building links for Magic: The Gathering and Yu-Gi-Oh! players in one place. My first full site, later rebuilt in Next.js.",
-    image: "/ND.PNG",
+    image: asset("/ND.PNG"),
     live: "https://lewis-allen-2001.github.io/NexusDecks/",
     code: "https://github.com/Lewis-Allen-2001/NexusDecks",
   },

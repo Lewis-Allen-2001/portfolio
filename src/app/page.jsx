@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectCard from "@/app/components/ProjectCard";
-import { projects, skills, links } from "@/app/data/site";
+import { projects, skills, links, asset } from "@/app/data/site";
 
 export default function Home() {
   const featured = projects.find((p) => p.featured);
@@ -33,7 +33,7 @@ export default function Home() {
           </div>
         </div>
         <Image
-          src="/selfie.webp"
+          src={asset("/selfie.webp")}
           width={260}
           height={260}
           alt="Photo of Lewis Allen"

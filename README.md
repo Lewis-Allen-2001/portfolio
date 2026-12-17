@@ -17,5 +17,7 @@ optionally `links.email`) there, and the Hire me page's button switches to them.
 
 ## Deploy
 
-`npm run build` writes the finished site to `out/`. On [Vercel](https://vercel.com), import this repository and
-deploy: no settings needed.
+Every push to `main` builds the site and publishes it to GitHub Pages
+(`.github/workflows/deploy.yml`): https://lewis-allen-2001.github.io/portfolio/
+
+To build it yourself: `npm run build` writes the finished site to `out/`.

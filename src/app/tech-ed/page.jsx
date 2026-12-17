@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { asset } from "@/app/data/site"
 
 export const metadata = { title: "Training | Lewis Allen" };
 
@@ -9,7 +10,7 @@ export default function TechEducators() {
                 <h1 className="text-4xl font-bold text-white mb-6">My Time With Tech Educators</h1>
 
                 <a href="https://techeducators.co.uk/" className="transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110  duration-300"> 
-                <Image src="/teched.webp"
+                <Image src={asset("/teched.webp")}
                         width={150}
                         height={150}
                         alt="Tech Educators"
