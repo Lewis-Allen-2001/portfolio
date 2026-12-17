@@ -15,7 +15,7 @@ export const links = {
 export const services = [
   {
     name: "Quick fix",
-    price: "From £40",
+    price: "From £25",
     time: "1–2 days",
     blurb: "One bug fixed or one small change to your site, script or app.",
   },
@@ -28,7 +28,7 @@ export const services = [
   },
   {
     name: "Small website or web app",
-    price: "From £300",
+    price: "From £150",
     time: "1–2 weeks",
     blurb: "Up to five pages or one simple tool, mobile-friendly and deployed for you.",
   },
@@ -38,7 +38,7 @@ export const skills = [
   { group: "Languages", items: ["C / C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
   { group: "Web", items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "PostgreSQL"] },
   { group: "Low-level & games", items: ["Static recompilation", "Reverse engineering", "DirectX 12", "Godot", "GSC scripting"] },
-  { group: "Tools", items: ["Git & GitHub", "CMake", "Visual Studio", "Vercel", "PowerShell"] },
+  { group: "Tools", items: ["Git", "CMake", "Visual Studio", "Vercel", "PowerShell"] },
 ];
 
 export const projects = [

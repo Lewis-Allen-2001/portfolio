@@ -19,7 +19,7 @@ export default function About() {
           big or small.
         </p>
         <p className="text-lg leading-relaxed text-gray-300">
-          I&apos;m looking for a full-time developer role, and taking on{" "}
+          I&apos;m looking for a part-time developer role, and taking on{" "}
           <Link href="/hire" className="text-blue-400 underline hover:text-blue-300">freelance work</Link> in the
           meantime.
         </p>
