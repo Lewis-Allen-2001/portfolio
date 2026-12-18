@@ -19,7 +19,7 @@ export default function Home() {
           </h1>
           <p className="max-w-xl text-lg text-gray-300">
             I work in C/C++, Python and JavaScript, from small websites and automation scripts to reverse-engineering
-            Xbox 360 games so they run natively on PC. Open to freelance work and full-time roles.
+            Xbox 360 games so they run natively on PC. Open to freelance work and part-time roles.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/hire" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
