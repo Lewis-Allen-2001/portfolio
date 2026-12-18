@@ -34,6 +34,28 @@ export const services = [
   },
 ];
 
+// A finished example shown on the Hire me page, so clients can see (and try) what they'd get.
+export const exampleSite = {
+  title: "Proof bakery and café",
+  package: "Small website or web app",
+  summary:
+    "A website for a fictional local café: what they're about, their full menu, opening hours, access information and a booking form that takes table reservations online. Built so a small business could hand it to customers on day one.",
+  features: [
+    "Online table booking: pick a day, a free time and party size, with clear error messages",
+    "Menu with prices and dietary labels, easy to update",
+    "Opening hours that show \"Open now\" from the visitor's clock",
+    "Access information and access needs on the booking form",
+    "Accessible to WCAG 2.2 AA: keyboard, screen readers, zoom, dark mode",
+    "Fast, mobile-friendly and free to host",
+  ],
+  live: "https://lewis-allen-2001.github.io/Demo-Website/",
+  code: "https://github.com/Lewis-Allen-2001/Demo-Website",
+  images: [
+    { src: asset("/projects/proof-cafe-hero.jpg"), alt: "Proof café website home page: headline, Book a table button and an illustrated poster of bread and coffee" },
+    { src: asset("/projects/proof-cafe-book.jpg"), alt: "Proof café booking form with a row of days, available times and access needs options" },
+  ],
+};
+
 export const skills = [
   { group: "Languages", items: ["C / C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
   { group: "Web", items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "PostgreSQL"] },
@@ -54,6 +76,18 @@ export const projects = [
     imageBefore: asset("/projects/saintsrow-before.jpg"),
     code: "https://github.com/Lewis-Allen-2001/Saints-Row-Recomp",
     featured: true,
+  },
+  {
+    slug: "proof-cafe",
+    title: "Proof café website",
+    tagline: "Demo site for a local café, with online booking",
+    status: "Live",
+    tech: ["Next.js 16", "TypeScript", "React", "Accessibility (WCAG 2.2)"],
+    description:
+      "A complete small-business website: menu, opening hours, access information and a table booking form with live availability and validation. Built as an example of what I make for clients.",
+    image: asset("/projects/proof-cafe-hero.jpg"),
+    live: "https://lewis-allen-2001.github.io/Demo-Website/",
+    code: "https://github.com/Lewis-Allen-2001/Demo-Website",
   },
   {
     slug: "bo3-map-picker",
