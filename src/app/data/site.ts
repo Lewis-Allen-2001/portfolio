@@ -1,9 +1,63 @@
 // Everything that changes often lives here: links, services and projects.
 
-// Pictures in public/ need the site's base path in front when it is hosted in a sub-folder (GitHub Pages).
-export const asset = (path) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+// ---- Types: what each kind of entry must have ----
+export interface Links {
+  github: string;
+  linkedin: string;
+  /** Upwork profile URL; when set, the Hire me buttons use it. */
+  upwork: string;
+  /** Optional enquiries address, shown on the Hire me page when set. */
+  email: string;
+}
 
-export const links = {
+export interface Service {
+  name: string;
+  price: string;
+  time: string;
+  blurb: string;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
+export type ProjectStatus = "Live" | "In development";
+
+export interface Project {
+  slug: string;
+  title: string;
+  tagline: string;
+  status: ProjectStatus;
+  tech: string[];
+  description: string;
+  image: string;
+  /** Optional "before" picture, shown beside `image` on the home page. */
+  imageBefore?: string;
+  live?: string;
+  code?: string;
+  featured?: boolean;
+}
+
+export interface Picture {
+  src: string;
+  alt: string;
+}
+
+export interface ExampleSite {
+  title: string;
+  package: string;
+  summary: string;
+  features: string[];
+  live: string;
+  code: string;
+  images: Picture[];
+}
+
+// Pictures in public/ need the site's base path in front when it is hosted in a sub-folder (GitHub Pages).
+export const asset = (path: string): string => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+
+export const links: Links = {
   github: "https://github.com/Lewis-Allen-2001",
   linkedin: "https://www.linkedin.com/in/lewis-allen-277321324/",
   // Paste your Upwork profile link here once it's public; the "Hire me" buttons use it when it's set.
@@ -12,7 +66,7 @@ export const links = {
   email: "",
 };
 
-export const services = [
+export const services: Service[] = [
   {
     name: "Quick fix",
     price: "From £25",
@@ -35,7 +89,7 @@ export const services = [
 ];
 
 // A finished example shown on the Hire me page, so clients can see (and try) what they'd get.
-export const exampleSite = {
+export const exampleSite: ExampleSite = {
   title: "Proof bakery and café",
   package: "Small website or web app",
   summary:
@@ -56,14 +110,14 @@ export const exampleSite = {
   ],
 };
 
-export const skills = [
+export const skills: SkillGroup[] = [
   { group: "Languages", items: ["C / C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
   { group: "Web", items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "PostgreSQL"] },
   { group: "Low-level & games", items: ["Static recompilation", "Reverse engineering", "DirectX 12", "Godot", "GSC scripting"] },
   { group: "Tools", items: ["Git", "CMake", "Visual Studio", "Vercel", "PowerShell"] },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
     slug: "saints-row",
     title: "Saints Row PC port",

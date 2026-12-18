@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata = { title: "About | Lewis Allen" };
+export const metadata: Metadata = { title: "About | Lewis Allen" };
 
 export default function About() {
   return (

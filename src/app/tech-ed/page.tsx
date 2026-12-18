@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import Image from "next/image"
 import { asset } from "@/app/data/site"
 
-export const metadata = { title: "Training | Lewis Allen" };
+export const metadata: Metadata = { title: "Training | Lewis Allen" };
 
 export default function TechEducators() {
     return (

@@ -1,11 +1,12 @@
 import Image from "next/image";
+import type { Project, ProjectStatus } from "@/app/data/site";
 
-const statusColour = {
+const statusColour: Record<ProjectStatus, string> = {
   Live: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
   "In development": "bg-amber-500/15 text-amber-300 ring-amber-500/30",
 };
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900">
@@ -18,7 +19,7 @@ export default function ProjectCard({ project }) {
             <h3 className="text-lg font-semibold text-white">{p.title}</h3>
             <p className="text-sm text-gray-400">{p.tagline}</p>
           </div>
-          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${statusColour[p.status] ?? ""}`}>
+          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${statusColour[p.status]}`}>
             {p.status}
           </span>
         </div>
