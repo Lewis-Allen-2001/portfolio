@@ -4,7 +4,8 @@ import ProjectCard from "@/app/components/ProjectCard";
 import { projects, skills, links, asset } from "@/app/data/site";
 
 export default function Home() {
-  const featured = projects.find((p) => p.featured);
+  // The project flagged `featured` leads the page (falls back to the first one).
+  const featured = projects.find((p) => p.featured) ?? projects[0];
   const others = projects.filter((p) => !p.featured).slice(0, 2);
 
   return (
@@ -59,7 +60,7 @@ export default function Home() {
             {[
               { src: featured.imageBefore, label: "Original Xbox 360 settings (720p)" },
               { src: featured.image, label: "My PC port (4K, anti-aliasing, sharper shadows)" },
-            ].map((shot) => (
+            ].filter((shot): shot is { src: string; label: string } => Boolean(shot.src)).map((shot) => (
               <figure key={shot.src} className="overflow-hidden rounded-xl border border-gray-800">
                 <div className="relative aspect-video">
                   <Image src={shot.src} alt={shot.label} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />

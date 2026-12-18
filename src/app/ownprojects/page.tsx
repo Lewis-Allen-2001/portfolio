@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import ProjectCard from "@/app/components/ProjectCard";
 import { projects } from "@/app/data/site";
 
-export const metadata = { title: "Projects | Lewis Allen" };
+export const metadata: Metadata = { title: "Projects | Lewis Allen" };
 
 export default function Projects() {
   return (

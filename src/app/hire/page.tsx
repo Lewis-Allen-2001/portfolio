@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { services, links, exampleSite } from "@/app/data/site";
 
-export const metadata = { title: "Hire me | Lewis Allen" };
+export const metadata: Metadata = { title: "Hire me | Lewis Allen" };
 
 const steps = [
   { title: "Tell me what you need", text: "What's broken, or what you want built. A few lines is enough." },
