@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { services, links, exampleSite } from "@/app/data/site";
+import { services, links, examples, type Example } from "@/app/data/site";
 
 export const metadata: Metadata = { title: "Hire me | Lewis Allen" };
 
@@ -30,48 +30,18 @@ export default function Hire() {
             <p className="mt-1 text-2xl font-bold text-blue-400">{s.price}</p>
             <p className="text-sm text-gray-400">Usually {s.time}</p>
             <p className="mt-4 text-gray-300">{s.blurb}</p>
+            {s.example && (
+              <a href={`#${s.example}`} className="mt-auto pt-4 font-medium text-blue-400 hover:text-blue-300">
+                See an example
+              </a>
+            )}
           </div>
         ))}
       </div>
 
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="space-y-4">
-          {exampleSite.images.map((img, i) => (
-            <a
-              key={img.src}
-              href={exampleSite.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`block overflow-hidden rounded-xl border border-gray-800 shadow-2xl ${i > 0 ? "lg:ml-16" : ""}`}
-            >
-              <span className="sr-only">Open the live {exampleSite.title} demo</span>
-              <Image src={img.src} alt={img.alt} width={1440} height={900} className="h-auto w-full" priority={i === 0} />
-            </a>
-          ))}
-        </div>
-        <div className="space-y-5">
-          <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">Example: {exampleSite.package}</p>
-          <h2 className="text-3xl font-bold text-white">{exampleSite.title}</h2>
-          <p className="text-gray-300">{exampleSite.summary}</p>
-          <ul className="space-y-2.5">
-            {exampleSite.features.map((f) => (
-              <li key={f} className="flex gap-3 text-gray-200">
-                <span aria-hidden="true" className="mt-1 text-blue-400">✓</span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a href={exampleSite.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
-              Try the live demo
-            </a>
-            <a href={exampleSite.code} target="_blank" rel="noopener noreferrer" className="rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400">
-              See the code
-            </a>
-          </div>
-          <p className="text-sm text-gray-400">Proof is a fictional café made for this demo. Your site would use your own name, menu and photos.</p>
-        </div>
-      </div>
+      {examples.map((ex, i) => (
+        <ExampleShowcase key={ex.id} example={ex} flip={i % 2 === 1} />
+      ))}
 
       <div>
         <h2 className="mb-6 text-2xl font-bold text-white">How it works</h2>
@@ -101,5 +71,54 @@ export default function Hire() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** One worked example: pictures on one side, what the client gets on the other. */
+function ExampleShowcase({ example: ex, flip }: { example: Example; flip: boolean }) {
+  const target = ex.live ?? ex.code;
+  return (
+    <div id={ex.id} className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className={`space-y-4 ${flip ? "lg:order-2" : ""}`}>
+        {ex.images.map((img, i) => (
+          <figure key={img.src} className={i > 0 ? (flip ? "lg:mr-16" : "lg:ml-16") : ""}>
+            <a href={target} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-gray-800 shadow-2xl">
+              <span className="sr-only">{ex.live ? `Open the live ${ex.title} demo` : `See the ${ex.title} code`}</span>
+              <Image src={img.src} alt={img.alt} width={img.width} height={img.height} className="h-auto w-full bg-white" />
+            </a>
+            {img.caption && <figcaption className="mt-2 text-sm text-gray-400">{img.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <div className="space-y-5">
+        <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">Example: {ex.package}</p>
+        <h2 className="text-3xl font-bold text-white">{ex.title}</h2>
+        <p className="text-gray-300">{ex.summary}</p>
+        <ul className="space-y-2.5">
+          {ex.features.map((f) => (
+            <li key={f} className="flex gap-3 text-gray-200">
+              <span aria-hidden="true" className="mt-1 text-blue-400">✓</span>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-3 pt-2">
+          {ex.live && (
+            <a href={ex.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+              Try the live demo
+            </a>
+          )}
+          <a
+            href={ex.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={ex.live ? "rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400" : "rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600"}
+          >
+            {ex.live ? "See the code" : "See it on GitHub"}
+          </a>
+        </div>
+        <p className="text-sm text-gray-400">{ex.note}</p>
+      </div>
+    </div>
   );
 }
