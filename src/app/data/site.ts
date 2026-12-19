@@ -15,6 +15,8 @@ export interface Service {
   price: string;
   time: string;
   blurb: string;
+  /** `id` of an entry in `examples`; the card then links down to it. */
+  example?: string;
 }
 
 export interface SkillGroup {
@@ -22,7 +24,7 @@ export interface SkillGroup {
   items: string[];
 }
 
-export type ProjectStatus = "Live" | "In development";
+export type ProjectStatus = "Live" | "Ready to use" | "In development";
 
 export interface Project {
   slug: string;
@@ -42,16 +44,24 @@ export interface Project {
 export interface Picture {
   src: string;
   alt: string;
+  width: number;
+  height: number;
+  /** Optional label shown under the picture, e.g. "Before". */
+  caption?: string;
 }
 
-export interface ExampleSite {
+export interface Example {
+  /** Used for the #link from the service card. */
+  id: string;
   title: string;
   package: string;
   summary: string;
   features: string[];
-  live: string;
+  /** Live demo, if there is one; otherwise the pictures link to the code. */
+  live?: string;
   code: string;
   images: Picture[];
+  note: string;
 }
 
 // Pictures in public/ need the site's base path in front when it is hosted in a sub-folder (GitHub Pages).
@@ -79,36 +89,63 @@ export const services: Service[] = [
     time: "2–4 days",
     blurb:
       "A Python or JavaScript tool that does a repetitive job for you: tidying spreadsheets, renaming files, pulling data together.",
+    example: "spreadsheet-tidy",
   },
   {
     name: "Small website or web app",
     price: "From £150",
     time: "1–2 weeks",
     blurb: "Up to five pages or one simple tool, mobile-friendly and deployed for you.",
+    example: "proof-cafe",
   },
 ];
 
-// A finished example shown on the Hire me page, so clients can see (and try) what they'd get.
-export const exampleSite: ExampleSite = {
-  title: "Proof bakery and café",
-  package: "Small website or web app",
-  summary:
-    "A website for a fictional local café: what they're about, their full menu, opening hours, access information and a booking form that takes table reservations online. Built so a small business could hand it to customers on day one.",
-  features: [
-    "Online table booking: pick a day, a free time and party size, with clear error messages",
-    "Menu with prices and dietary labels, easy to update",
-    "Opening hours that show \"Open now\" from the visitor's clock",
-    "Access information and access needs on the booking form",
-    "Accessible to WCAG 2.2 AA: keyboard, screen readers, zoom, dark mode",
-    "Fast, mobile-friendly and free to host",
-  ],
-  live: "https://lewis-allen-2001.github.io/Demo-Website/",
-  code: "https://github.com/Lewis-Allen-2001/Demo-Website",
-  images: [
-    { src: asset("/projects/proof-cafe-hero.jpg"), alt: "Proof café website home page: headline, Book a table button and an illustrated poster of bread and coffee" },
-    { src: asset("/projects/proof-cafe-book.jpg"), alt: "Proof café booking form with a row of days, available times and access needs options" },
-  ],
-};
+// Finished examples shown on the Hire me page, so clients can see (and try) what they'd get.
+export const examples: Example[] = [
+  {
+    id: "proof-cafe",
+    title: "Proof bakery and café",
+    package: "Small website or web app",
+    summary:
+      "A website for a fictional local café: what they're about, their full menu, opening hours, access information and a booking form that takes table reservations online. Built so a small business could hand it to customers on day one.",
+    features: [
+      "Online table booking: pick a day, a free time and party size, with clear error messages",
+      "Menu with prices and dietary labels, easy to update",
+      "Opening hours that show \"Open now\" from the visitor's clock",
+      "Access information and access needs on the booking form",
+      "Accessible to WCAG 2.2 AA: keyboard, screen readers, zoom, dark mode",
+      "Fast, mobile-friendly and free to host",
+    ],
+    live: "https://lewis-allen-2001.github.io/Demo-Website/",
+    code: "https://github.com/Lewis-Allen-2001/Demo-Website",
+    images: [
+      { src: asset("/projects/proof-cafe-hero.jpg"), alt: "Proof café website home page: headline, Book a table button and an illustrated poster of bread and coffee", width: 1440, height: 900 },
+      { src: asset("/projects/proof-cafe-book.jpg"), alt: "Proof café booking form with a row of days, available times and access needs options", width: 1440, height: 900 },
+    ],
+    note: "Proof is a fictional café made for this demo. Your site would use your own name, menu and photos.",
+  },
+  {
+    id: "spreadsheet-tidy",
+    title: "Spreadsheet tidy",
+    package: "Automation script",
+    summary:
+      "A tool that cleans up messy spreadsheet exports in one go: the kind of customer lists, order histories and mailing lists that come out of tills and booking systems. Point it at the file and get back a clean, sorted Excel workbook.",
+    features: [
+      "Fixes names, emails, UK phone numbers, postcodes, dates and £ amounts",
+      "Removes duplicate customers, keeping the most complete record",
+      "Sorts the rows however you need them",
+      "Never guesses: anything it can't fix safely is highlighted for you to check",
+      "Lists every change it made, so nothing happens behind your back",
+      "Tested automatically on Windows and Linux",
+    ],
+    code: "https://github.com/Lewis-Allen-2001/spreadsheet-tidy",
+    images: [
+      { src: asset("/projects/spreadsheet-tidy-before.png"), alt: "A messy customer spreadsheet: mixed capitals, phone numbers and dates in different formats, blank rows and duplicates", width: 1045, height: 246, caption: "Before: a messy customer export" },
+      { src: asset("/projects/spreadsheet-tidy-after.png"), alt: "The same customers tidied and sorted by surname, with consistent formats and problem cells highlighted in yellow", width: 1091, height: 205, caption: "After: tidy, sorted and de-duplicated, with problems highlighted" },
+    ],
+    note: "Sample data is fictional. Your tool would be built around your own spreadsheets.",
+  },
+];
 
 export const skills: SkillGroup[] = [
   { group: "Languages", items: ["C / C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML & CSS"] },
@@ -142,6 +179,17 @@ export const projects: Project[] = [
     image: asset("/projects/proof-cafe-hero.jpg"),
     live: "https://lewis-allen-2001.github.io/Demo-Website/",
     code: "https://github.com/Lewis-Allen-2001/Demo-Website",
+  },
+  {
+    slug: "spreadsheet-tidy",
+    title: "Spreadsheet tidy",
+    tagline: "Cleans, de-duplicates and sorts messy spreadsheets",
+    status: "Ready to use",
+    tech: ["Python", "pandas", "openpyxl", "pytest", "GitHub Actions"],
+    description:
+      "A command-line tool for small businesses: fixes names, emails, UK phone numbers, postcodes, dates and money in CSV or Excel exports, removes duplicates and sorts the rows. Writes a formatted workbook with every change listed, and flags anything it can't safely fix.",
+    image: asset("/projects/spreadsheet-tidy-card.jpg"),
+    code: "https://github.com/Lewis-Allen-2001/spreadsheet-tidy",
   },
   {
     slug: "bo3-map-picker",
