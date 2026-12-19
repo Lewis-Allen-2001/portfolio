@@ -62,6 +62,8 @@ export interface Example {
   code: string;
   images: Picture[];
   note: string;
+  /** Wide, short pictures (like spreadsheets): show them across the full page width instead of beside the text. */
+  wide?: boolean;
 }
 
 // Pictures in public/ need the site's base path in front when it is hosted in a sub-folder (GitHub Pages).
@@ -140,10 +142,11 @@ export const examples: Example[] = [
     ],
     code: "https://github.com/Lewis-Allen-2001/spreadsheet-tidy",
     images: [
-      { src: asset("/projects/spreadsheet-tidy-before.png"), alt: "A messy customer spreadsheet: mixed capitals, phone numbers and dates in different formats, blank rows and duplicates", width: 1045, height: 246, caption: "Before: a messy customer export" },
-      { src: asset("/projects/spreadsheet-tidy-after.png"), alt: "The same customers tidied and sorted by surname, with consistent formats and problem cells highlighted in yellow", width: 1091, height: 205, caption: "After: tidy, sorted and de-duplicated, with problems highlighted" },
+      { src: asset("/projects/spreadsheet-tidy-before.png"), alt: "A messy customer spreadsheet: mixed capitals, phone numbers and dates in different formats, blank rows and duplicates", width: 2172, height: 501, caption: "Before: a messy customer export" },
+      { src: asset("/projects/spreadsheet-tidy-after.png"), alt: "The same customers tidied and sorted by surname, with consistent formats and problem cells highlighted in yellow", width: 2268, height: 417, caption: "After: tidy, sorted and de-duplicated, with problems highlighted" },
     ],
     note: "Sample data is fictional. Your tool would be built around your own spreadsheets.",
+    wide: true,
   },
 ];
 
