@@ -67,7 +67,7 @@ export default function Hire() {
         <h2 className="text-2xl font-bold text-white">Got something in mind?</h2>
         <p className="mt-2 text-gray-300">Send me a message with what you need and I&apos;ll get back to you with a plan and a price.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={contact} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+          <a href={contact} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
             {links.upwork ? "Hire me on Upwork" : "Message me on LinkedIn"}
           </a>
           {links.email && (
@@ -211,7 +211,7 @@ function ExampleButtons({ example: ex }: { example: Example }) {
   return (
     <div className="flex flex-wrap gap-3 pt-2">
       {ex.live && (
-        <a href={ex.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+        <a href={ex.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
           Try the live demo
         </a>
       )}
@@ -219,7 +219,7 @@ function ExampleButtons({ example: ex }: { example: Example }) {
         href={ex.code}
         target="_blank"
         rel="noopener noreferrer"
-        className={ex.live ? "rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400" : "rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600"}
+        className={ex.live ? "rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400" : "rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"}
       >
         {ex.live ? "See the code" : "See it on GitHub"}
       </a>

@@ -22,7 +22,7 @@ export default function Home() {
             Xbox 360 games so they run natively on PC. Open to freelance work and part-time roles.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/hire" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+            <Link href="/hire" className="rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
               Hire me
             </Link>
             <Link href="/ownprojects" className="rounded-md border border-gray-700 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-500">
