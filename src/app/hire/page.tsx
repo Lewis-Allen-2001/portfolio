@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { services, links, examples, type Example } from "@/app/data/site";
+import { services, links, examples, automationServices, type Example } from "@/app/data/site";
 
 export const metadata: Metadata = { title: "Hire me | Lewis Allen" };
 
@@ -18,7 +18,7 @@ export default function Hire() {
         <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">Freelance</p>
         <h1 className="text-4xl font-bold text-white">Small jobs, done properly, at a fixed price.</h1>
         <p className="text-lg text-gray-300">
-          Bug fixes, automation scripts and small websites in Python, JavaScript/TypeScript, HTML/CSS and C/C++. UK-based
+          Bug fixes, data automation and small websites in Python, JavaScript/TypeScript, HTML/CSS and C/C++. UK-based
           (GMT), quick to reply.
         </p>
       </div>
@@ -35,9 +35,16 @@ export default function Hire() {
                 See an example
               </a>
             )}
+            {s.more && (
+              <a href={s.more.href} className="mt-auto pt-4 font-medium text-blue-400 hover:text-blue-300">
+                {s.more.label}
+              </a>
+            )}
           </div>
         ))}
       </div>
+
+      <AutomationList />
 
       {examples.map((ex, i) => (
         <ExampleShowcase key={ex.id} example={ex} flip={i % 2 === 1} />
@@ -60,7 +67,7 @@ export default function Hire() {
         <h2 className="text-2xl font-bold text-white">Got something in mind?</h2>
         <p className="mt-2 text-gray-300">Send me a message with what you need and I&apos;ll get back to you with a plan and a price.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={contact} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+          <a href={contact} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
             {links.upwork ? "Hire me on Upwork" : "Message me on LinkedIn"}
           </a>
           {links.email && (
@@ -71,6 +78,43 @@ export default function Hire() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The kinds of automation work on offer, each with everyday examples. */
+function AutomationList() {
+  return (
+    <div id="automation" className="scroll-mt-24">
+      <div className="max-w-2xl">
+        <h2 className="text-2xl font-bold text-white">What I can automate</h2>
+        <p className="mt-2 text-gray-300">
+          Any of these is an Automation job, from £100 for a fixed price agreed before I start. Not sure which fits?
+          Describe the job and I&apos;ll tell you.
+        </p>
+      </div>
+      <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {automationServices.map((a) => (
+          <li key={a.name} className="flex flex-col rounded-xl border border-gray-800 bg-gray-900 p-6">
+            <h3 className="text-lg font-semibold text-white">{a.name}</h3>
+            <p className="mt-2 text-gray-300">{a.blurb}</p>
+            <p className="mt-4 text-sm font-semibold text-gray-400">For example:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-300 marker:text-blue-400">
+              {a.examples.map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+            </ul>
+            {a.example && (
+              <a href={`#${a.example}`} className="mt-auto pt-4 font-medium text-blue-400 hover:text-blue-300">
+                See an example
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm text-gray-400">
+        Data scraping only covers public information, from sites whose terms allow it.
+      </p>
+    </div>
   );
 }
 
@@ -167,7 +211,7 @@ function ExampleButtons({ example: ex }: { example: Example }) {
   return (
     <div className="flex flex-wrap gap-3 pt-2">
       {ex.live && (
-        <a href={ex.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">
+        <a href={ex.live} target="_blank" rel="noopener noreferrer" className="rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
           Try the live demo
         </a>
       )}
@@ -175,7 +219,7 @@ function ExampleButtons({ example: ex }: { example: Example }) {
         href={ex.code}
         target="_blank"
         rel="noopener noreferrer"
-        className={ex.live ? "rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400" : "rounded-md bg-blue-500 px-5 py-2.5 font-semibold text-white hover:bg-blue-600"}
+        className={ex.live ? "rounded-md border border-gray-600 px-5 py-2.5 font-semibold text-gray-200 hover:border-gray-400" : "rounded-md bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"}
       >
         {ex.live ? "See the code" : "See it on GitHub"}
       </a>

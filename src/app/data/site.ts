@@ -17,6 +17,18 @@ export interface Service {
   blurb: string;
   /** `id` of an entry in `examples`; the card then links down to it. */
   example?: string;
+  /** An #anchor further down the Hire me page to link to, with its link text. */
+  more?: { href: string; label: string };
+}
+
+/** One kind of automation job, listed under "What I can automate" on the Hire me page. */
+export interface AutomationService {
+  name: string;
+  blurb: string;
+  /** A few real-world jobs of this kind, so clients can recognise their own problem. */
+  examples: string[];
+  /** `id` of an entry in `examples` that shows this kind of work. */
+  example?: string;
 }
 
 export interface SkillGroup {
@@ -86,12 +98,12 @@ export const services: Service[] = [
     blurb: "One bug fixed or one small change to your site, script or app.",
   },
   {
-    name: "Automation script",
+    name: "Automation",
     price: "From £100",
     time: "2–4 days",
     blurb:
-      "A Python or JavaScript tool that does a repetitive job for you: tidying spreadsheets, renaming files, pulling data together.",
-    example: "spreadsheet-tidy",
+      "A tool that takes a repetitive data job off your hands: collecting data from websites, cleaning and sorting spreadsheets, building reports and more.",
+    more: { href: "#automation", label: "See what I can automate" },
   },
   {
     name: "Small website or web app",
@@ -99,6 +111,58 @@ export const services: Service[] = [
     time: "1–2 weeks",
     blurb: "Up to five pages or one simple tool, mobile-friendly and deployed for you.",
     example: "proof-cafe",
+  },
+];
+
+// The kinds of automation work I offer, all priced as an Automation job.
+export const automationServices: AutomationService[] = [
+  {
+    name: "Data scraping",
+    blurb:
+      "Collect information from websites into a spreadsheet you can use, once or on a regular schedule, instead of copying and pasting by hand.",
+    examples: [
+      "Competitors' prices and stock, checked every week",
+      "Product listings, reviews or public directories gathered into one sheet",
+      "New jobs, properties or tenders matching your criteria",
+    ],
+  },
+  {
+    name: "Data clean-up and sorting",
+    blurb:
+      "Turn messy exports into tidy, consistent data: fixed formats, duplicates removed and rows sorted the way you need them.",
+    examples: [
+      "Customer lists and mailing lists from tills and booking systems",
+      "Names, emails, phone numbers, postcodes, dates and £ amounts fixed",
+      "Anything that can't be fixed safely flagged for you to check",
+    ],
+    example: "spreadsheet-tidy",
+  },
+  {
+    name: "Spreadsheet and report automation",
+    blurb: "Spreadsheets that fill themselves in. Reports that used to take an afternoon are ready in seconds.",
+    examples: [
+      "Weekly or monthly sales and bookings reports, with totals and charts",
+      "Several spreadsheets merged into one, with the numbers matched up",
+      "Invoices, quotes or summaries filled in from your data",
+    ],
+  },
+  {
+    name: "Data conversion and transfer",
+    blurb: "Move data between the formats and systems you use, without retyping it.",
+    examples: [
+      "CSV, Excel and JSON converted and mapped to the right columns",
+      "Exports from one system reshaped to import into another",
+      "Data pulled from online services through their APIs",
+    ],
+  },
+  {
+    name: "File and admin tasks",
+    blurb: "Small scripts for the repetitive computer jobs that eat into your week.",
+    examples: [
+      "Hundreds of files renamed, sorted into folders or converted",
+      "Personalised letters, emails or certificates made from a list",
+      "Regular backups and tidy-ups that run on their own",
+    ],
   },
 ];
 
@@ -129,7 +193,7 @@ export const examples: Example[] = [
   {
     id: "spreadsheet-tidy",
     title: "Spreadsheet tidy",
-    package: "Automation script",
+    package: "Automation: data clean-up and sorting",
     summary:
       "A tool that cleans up messy spreadsheet exports in one go: the kind of customer lists, order histories and mailing lists that come out of tills and booking systems. Point it at the file and get back a clean, sorted Excel workbook.",
     features: [
