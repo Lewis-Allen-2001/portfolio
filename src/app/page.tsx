@@ -18,7 +18,7 @@ export default function Home() {
             I fix tricky code and build tools that save you time.
           </h1>
           <p className="max-w-xl text-lg text-gray-300">
-            I work in C/C++, Python and JavaScript, from small websites and automation scripts to reverse-engineering
+            I work in C/C++, Python and JavaScript, from small websites and data automation to reverse-engineering
             Xbox 360 games so they run natively on PC. Open to freelance work and part-time roles.
           </p>
           <div className="flex flex-wrap gap-3">

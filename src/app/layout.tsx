@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Lewis Allen | Software developer",
   description:
-    "UK-based software developer: C/C++, Python and web. Bug fixes, automation scripts and small websites, plus a native PC port of Saints Row.",
+    "UK-based software developer: C/C++, Python and web. Bug fixes, data automation and small websites, plus a native PC port of Saints Row.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
