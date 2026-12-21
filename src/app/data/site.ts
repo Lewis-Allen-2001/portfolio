@@ -195,21 +195,23 @@ export const examples: Example[] = [
     title: "Spreadsheet tidy",
     package: "Automation: data clean-up and sorting",
     summary:
-      "A tool that cleans up messy spreadsheet exports in one go: the kind of customer lists, order histories and mailing lists that come out of tills and booking systems. Point it at the file and get back a clean, sorted Excel workbook.",
+      "A tool that cleans up messy spreadsheet exports in one go: the kind of customer lists, order histories and mailing lists that come out of tills and booking systems. Drop in the file and get back a clean, sorted Excel workbook.",
     features: [
       "Fixes names, emails, UK phone numbers, postcodes, dates and £ amounts",
       "Removes duplicate customers, keeping the most complete record",
       "Sorts the rows however you need them",
       "Never guesses: anything it can't fix safely is highlighted for you to check",
       "Lists every change it made, so nothing happens behind your back",
+      "Runs in the browser with nothing to install, and files never leave the computer",
       "Tested automatically on Windows and Linux",
     ],
+    live: "https://lewis-allen-2001.github.io/spreadsheet-tidy/",
     code: "https://github.com/Lewis-Allen-2001/spreadsheet-tidy",
     images: [
       { src: asset("/projects/spreadsheet-tidy-before.png"), alt: "A messy customer spreadsheet: mixed capitals, phone numbers and dates in different formats, blank rows and duplicates", width: 2172, height: 501, caption: "Before: a messy customer export" },
       { src: asset("/projects/spreadsheet-tidy-after.png"), alt: "The same customers tidied and sorted by surname, with consistent formats and problem cells highlighted in yellow", width: 2268, height: 417, caption: "After: tidy, sorted and de-duplicated, with problems highlighted" },
     ],
-    note: "Sample data is fictional. Your tool would be built around your own spreadsheets.",
+    note: "Try it with the sample file or one of your own. Sample data is fictional, and your tool would be built around your own spreadsheets.",
     wide: true,
   },
 ];
@@ -251,11 +253,12 @@ export const projects: Project[] = [
     slug: "spreadsheet-tidy",
     title: "Spreadsheet tidy",
     tagline: "Cleans, de-duplicates and sorts messy spreadsheets",
-    status: "Ready to use",
-    tech: ["Python", "pandas", "openpyxl", "pytest", "GitHub Actions"],
+    status: "Live",
+    tech: ["Python", "pandas", "TypeScript", "Pyodide", "pytest", "GitHub Actions"],
     description:
-      "A command-line tool for small businesses: fixes names, emails, UK phone numbers, postcodes, dates and money in CSV or Excel exports, removes duplicates and sorts the rows. Writes a formatted workbook with every change listed, and flags anything it can't safely fix.",
+      "A tool for small businesses that runs in the browser or from the command line: fixes names, emails, UK phone numbers, postcodes, dates and money in CSV or Excel exports, removes duplicates and sorts the rows. Writes a formatted workbook with every change listed, and flags anything it can't safely fix. In the browser, the Python runs on the visitor's own computer, so nothing is uploaded.",
     image: asset("/projects/spreadsheet-tidy-card.jpg"),
+    live: "https://lewis-allen-2001.github.io/spreadsheet-tidy/",
     code: "https://github.com/Lewis-Allen-2001/spreadsheet-tidy",
   },
   {
